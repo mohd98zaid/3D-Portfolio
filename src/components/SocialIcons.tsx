@@ -8,6 +8,7 @@ import { TbNotes } from "react-icons/tb";
 import { MdEmail } from "react-icons/md";
 import { useEffect, useState } from "react";
 import HoverLinks from "./HoverLinks";
+import { getInitialResumeUrl, resolveResumeUrl } from "../utils/resume";
 
 const isTouchDevice = () => {
   return "ontouchstart" in window || navigator.maxTouchPoints > 0;
@@ -61,44 +62,16 @@ const SocialIcons = () => {
     };
   }, []);
 
-  const [resumeUrl, setResumeUrl] = useState("/Zaid_GenAI_CV.pdf");
+  const [resumeUrl, setResumeUrl] = useState(getInitialResumeUrl);
 
   useEffect(() => {
-    const CACHE_KEY = "country_code";
-    const CACHE_TTL = 86400000; // 24 hours
-    const gccCountries = ["SA", "AE", "QA", "KW", "BH", "OM"];
-
-    const cached = sessionStorage.getItem(CACHE_KEY);
-    if (cached) {
-      try {
-        const { country, timestamp } = JSON.parse(cached) as {
-          country?: string;
-          timestamp?: number;
-        };
-        if (timestamp && Date.now() - timestamp < CACHE_TTL) {
-          if (country && gccCountries.includes(country)) {
-            setResumeUrl("/Zaid_GenAI_CV_Gulf_GCC.pdf");
-          }
-          return;
-        }
-      } catch {
-        sessionStorage.removeItem(CACHE_KEY);
-      }
-    }
-
-    fetch("https://api.country.is/")
-      .then((res) => res.json())
-      .then((data: { country?: string }) => {
-        if (!data.country) return;
-        sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ country: data.country, timestamp: Date.now() })
-        );
-        if (gccCountries.includes(data.country)) {
-          setResumeUrl("/Zaid_GenAI_CV_Gulf_GCC.pdf");
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    resolveResumeUrl().then((url) => {
+      if (active) setResumeUrl(url);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

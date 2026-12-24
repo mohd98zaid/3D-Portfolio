@@ -17,9 +17,9 @@ const Loading = ({ percent }: { percent: number }) => {
         setLoaded(true);
         const t2 = window.setTimeout(() => {
           setIsLoaded(true);
-        }, 1000);
+        }, 350);
         timersRef.current.push(t2);
-      }, 600);
+      }, 200);
       timersRef.current.push(t1);
     }
     return () => {
@@ -39,7 +39,7 @@ const Loading = ({ percent }: { percent: number }) => {
           module.initialFX();
         }
         setIsLoading(false);
-      }, 900);
+      }, 450);
       timersRef.current.push(t);
     });
     return () => {
@@ -60,7 +60,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          <img src="/images/profile.jpg" alt="MZ Profile" className="navbar-profile-pic" />
+          <img src="/images/profile.jpg" alt="MZ Profile" className="navbar-profile-pic" decoding="async" />
         </a>
         <div className={`loaderGame ${clicked ? "loader-out" : ""}`}>
           <div className="loaderGame-container">
@@ -153,15 +153,16 @@ export const setProgress = (setLoading: (value: number) => void) => {
   function loaded() {
     return new Promise<number>((resolve) => {
       cancel();
+      const step = Math.max(2, Math.ceil((100 - percent) / 10));
       interval = window.setInterval(() => {
         if (percent < 100) {
-          percent++;
+          percent = Math.min(100, percent + step);
           setLoading(percent);
         } else {
           cancel();
           resolve(percent);
         }
-      }, 2);
+      }, 16);
     });
   }
 

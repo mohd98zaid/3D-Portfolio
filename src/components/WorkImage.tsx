@@ -57,7 +57,7 @@ const WorkImage = (props: Props) => {
           </div>
         )}
         {props.image ? (
-          <img src={props.image} alt={props.alt || "Portfolio project"} loading="lazy" />
+          <img src={props.image} alt={props.alt || "Portfolio project"} loading="lazy" decoding="async" />
         ) : (
           <div className="work-card-body">
             <span className="work-card-kicker">Architecture &amp; repository</span>

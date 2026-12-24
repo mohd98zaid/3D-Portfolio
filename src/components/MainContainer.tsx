@@ -1,4 +1,4 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { lazy, PropsWithChildren, Suspense, useEffect, useRef, useState } from "react";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
@@ -21,6 +21,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     window.innerWidth > 1024
   );
   const [isTouch, setIsTouch] = useState<boolean>(isTouchDevice());
+  const [shouldLoadTechStack, setShouldLoadTechStack] = useState(false);
+  const techStackSlotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let resizeTimeout: number | undefined;
@@ -40,6 +42,27 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isDesktopView || isTouch || shouldLoadTechStack) return;
+    const el = techStackSlotRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      setShouldLoadTechStack(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadTechStack(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isDesktopView, isTouch, shouldLoadTechStack]);
+
   return (
     <div className="container-main">
       <Cursor />
@@ -55,8 +78,20 @@ const MainContainer = ({ children }: PropsWithChildren) => {
               <WhatIDo />
               <Career />
               <Work />
-              {/* Hide TechStack on mobile - heavy for touch devices */}
-              {isDesktopView && !isTouch && <TechStack />}
+              {/* Defer heavy Rapier/Three TechStack chunk until scrolled near */}
+              {isDesktopView && !isTouch && (
+                <div ref={techStackSlotRef} className="techstack-slot">
+                  {shouldLoadTechStack ? (
+                    <Suspense fallback={<div className="techstack" />}>
+                      <TechStack />
+                    </Suspense>
+                  ) : (
+                    <div className="techstack">
+                      <h2>Tech stack</h2>
+                    </div>
+                  )}
+                </div>
+              )}
               <Contact />
             </Suspense>
           </div>

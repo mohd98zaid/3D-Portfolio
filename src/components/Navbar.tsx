@@ -77,7 +77,7 @@ const Navbar = () => {
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          <img src="/images/profile.jpg" alt="MZ Profile" className="navbar-profile-pic" />
+          <img src="/images/profile.jpg" alt="MZ Profile" className="navbar-profile-pic" decoding="async" />
         </a>
         <a
           href="https://www.linkedin.com/in/mohd98zaid/"

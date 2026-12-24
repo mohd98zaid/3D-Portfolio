@@ -18,14 +18,20 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/three') || id.includes('@react-three')) {
-            return 'three';
+          if (id.includes("node_modules/three/") || id.includes("node_modules/three-stdlib/")) {
+            return "three";
           }
-          if (id.includes('node_modules/gsap') || id.includes('@gsap')) {
-            return 'gsap';
+          if (id.includes("@react-three/rapier") || id.includes("@dimforge/rapier")) {
+            return "rapier";
           }
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
-            return 'react';
+          if (id.includes("@react-three/") || id.includes("postprocessing")) {
+            return "r3f";
+          }
+          if (id.includes("node_modules/gsap/") || id.includes("@gsap/")) {
+            return "gsap";
+          }
+          if (id.includes("node_modules/react/") || id.includes("node_modules/react-dom/")) {
+            return "react";
           }
         },
       },

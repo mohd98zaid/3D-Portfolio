@@ -92,7 +92,7 @@ const Scene = () => {
             if (!isMounted) return;
             light.turnOnLights();
             animations.startIntro();
-          }, 2500);
+          }, 900);
         });
         window.addEventListener("resize", onResize);
       })
@@ -150,6 +150,7 @@ const Scene = () => {
     const animate = () => {
       if (!isMounted) return;
       rafId = requestAnimationFrame(animate);
+      if (document.hidden) return;
       if (headBone) {
         handleHeadRotation(
           headBone,
@@ -161,7 +162,7 @@ const Scene = () => {
         );
         light.setPointLight(screenLight);
       }
-      const delta = clock.getDelta();
+      const delta = Math.min(clock.getDelta(), 0.1);
       if (mixer) {
         mixer.update(delta);
       }
