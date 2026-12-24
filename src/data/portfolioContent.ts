@@ -1,49 +1,99 @@
-export const portfolioData = {
+export interface CareerItem {
+  company: string;
+  role: string;
+  period: string;
+  achievements: string[];
+}
+
+export interface ProjectItem {
+  title: string;
+  category: string;
+  description?: string;
+  tools: string;
+  image?: string;
+  link: string;
+}
+
+export const portfolioData: {
+  career: CareerItem[];
+  projects: ProjectItem[];
+  certifications: string[];
+} = {
   career: [
     {
       company: "TCS - Healthcare",
-      role: "GenAI Architect & Team Lead",
-      period: "2022 - NOW",
+      role: "AI Engineer, GenAI Architect & Team Lead",
+      period: "Sep 2023 – Present",
       achievements: [
-        "Architected AI apps auto-generating business logic from code flows, cutting analysis time by ~50%.",
-        "Designed production RAG pipelines with FAISS vector stores and Claude AI.",
-        "Built legacy Java reverse engineering tools with AST parsing, reducing documentation effort by 60%.",
-        "Developed Figma-to-React pipelines achieving 80%+ design system compliance.",
-        "Led a multi-agent PR review system on LangGraph.",
+        "Built a 3-agent LangGraph PR review system that analyses changes, posts inline GitHub comments, and scores every finding with an independent LLM judge.",
+        "Built a Claude, LangChain, and RAG solution generating documentation from legacy Java, cutting documentation overhead by about 60%.",
+        "Engineered a custom AST parser chunking code by class and method with OpenAI embeddings and FAISS retrieval over large codebases.",
+        "Architected an app converting code-flow diagrams into business logic, cutting manual analysis time by about 50%.",
+        "Built a Figma MCP-to-React pipeline with Claude, GPT, and Playwright validation reaching 80%+ design system compliance.",
+        "Set up LangSmith evaluation and monitoring for faithfulness, relevance, unsupported claims, latency, and token cost, plus Copilot-based assistants and user story generation.",
+        "Deployed containerized FastAPI services on Azure with retries, backoff, and output validation, leading 3 to 6 engineers across delivery and client sessions.",
       ],
     },
     {
       company: "TCS - BFSI",
       role: "Capital Markets Trade Surveillance · KDB+/q",
-      period: "2021 - 2022",
+      period: "Mar 2022 – Aug 2023",
       achievements: [
-        "Optimised real-time trade surveillance monitoring FICC trades for misconduct under FCA and MAR frameworks.",
-        "Maintained SDL/SDP pipelines in KDB+/q for high-throughput, low-latency tick data ingestion.",
-        "Streamlined time-series analytics for capital market operations.",
+        "Optimised real-time FICC trade surveillance on KDB+/q under FCA and MAR frameworks, improving alert precision and extending controls to DFSA and CBUAE requirements.",
+        "Maintained high-throughput tick data pipelines, wrote time-series queries, and led root-cause analysis of production data issues.",
       ],
     },
     {
       company: "TCS - Aviation",
-      role: "Database Mgmt & Optimisation · SQL · Linux",
-      period: "2021",
+      role: "Database Management & Optimisation · SQL",
+      period: "Apr 2021 – Mar 2022",
       achievements: [
-        "Managed and optimised relational databases for complex aviation operations.",
-        "Built SQL-based ETL pipelines with advanced indexing and partitioning strategies.",
-        "Powered analytics-ready dashboards for operational intelligence.",
+        "Optimised relational databases and built SQL ETL pipelines with indexing and partitioning for analytics dashboards.",
       ],
     },
     {
       company: "Dweepi Infotech",
-      role: "Intern - Systems & Data",
-      period: "2019",
+      role: "Systems & Data Intern",
+      period: "Jul 2019 – Dec 2019",
       achievements: [
-        "Contributed to Linux kernel internals, including device driver development and interrupt handling.",
-        "Optimised system memory management and performed system-level debugging.",
-        "Collaborated with senior engineers on code review and testing of kernel patches.",
+        "Worked on Linux kernel device drivers, interrupt handling, memory management, and patch testing.",
       ],
     },
   ],
   projects: [
+    {
+      title: "DataHunt",
+      category: "Evidence-Backed Research Agent",
+      description:
+        "Research and job discovery system with custom agent orchestration that ties extracted claims to their sources, with SSRF protection, model failover, and automated tests.",
+      tools: "Python, FastAPI, Gemini, SQLite",
+      link: "https://github.com/mohd98zaid/DataHunt-Agent",
+    },
+    {
+      title: "RepoPilot",
+      category: "Local-First AI Code Assistant",
+      description:
+        "Plan, retrieve, analyse, and verify workflows over codebases using Tree-sitter and SQLite FTS5 hybrid retrieval, isolated Git worktrees, and Docker test sandboxes.",
+      tools: "LangGraph, FastAPI, React, Ollama, Docker",
+      link: "https://github.com/mohd98zaid/RepoPilot---AI-Developer-OS",
+    },
+    {
+      title: "QuoteXtract",
+      category: "LLM Quotation Processing",
+      description:
+        "LLM pipeline extracting quotation PDFs into structured data with a tool-calling assistant, email intake, and a review and approval workflow.",
+      tools: "TypeScript, Node.js, PostgreSQL, Docker",
+      link: "https://github.com/mohd98zaid/QuoteXtract",
+    },
+    {
+      title: "QuantDSS",
+      category: "Trading Decision Support System",
+      description:
+        "Live market data pipeline with an 11-layer signal filter and a 17-rule risk engine for Indian equities.",
+      tools: "FastAPI, TimescaleDB, Redis, Kafka, Next.js",
+      image: "/images/quantdss.png",
+      link: "https://github.com/mohd98zaid/QuantDSS",
+    },
     {
       title: "FileForge",
       category: "Browser-Native AI File Toolkit",
@@ -54,26 +104,19 @@ export const portfolioData = {
     },
     {
       title: "RepairDeskz",
-      category: "AI-Powered Repair Shop Management",
+      category: "Repair Shop Management",
       tools:
         "Next.js, FastAPI, PostgreSQL, Redis, WhatsApp Business API, Three.js, GSAP",
       image: "/images/repairdeskz.png",
       link: "https://repairdeskz.vercel.app",
     },
-    {
-      title: "QuantDSS",
-      category: "Quantitative Trading Decision Support",
-      tools:
-        "FastAPI, Python, Next.js, PostgreSQL/TimescaleDB, Redis, Kafka, Docker",
-      image: "/images/quantdss.png",
-      link: "https://github.com/mohd98zaid/QuantDSS",
-    },
-    {
-      title: "Job-Pilot",
-      category: "AI Job Discovery Engine & Automator",
-      tools: "Python, AI Agents, APIs, Scrapers",
-      image: "/images/jobpilot.png",
-      link: "https://github.com/mohd98zaid/Job-Pilot",
-    },
+  ],
+  certifications: [
+    "LangChain for LLM Application Development",
+    "Building Systems with the ChatGPT API",
+    "Generative AI with Large Language Models (AWS)",
+    "Microsoft Certified: Azure AI Fundamentals",
+    "KX Advanced Course, Levels 1 to 3",
+    "Data Analysis with Python (freeCodeCamp)",
   ],
 };

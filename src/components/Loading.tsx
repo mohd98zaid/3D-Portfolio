@@ -116,20 +116,20 @@ export default Loading;
 
 export const setProgress = (setLoading: (value: number) => void) => {
   let percent = 0;
-  let interval: number;
+  let interval: number | undefined;
 
   function startSlow() {
     interval = window.setInterval(() => {
       if (percent <= 50) {
-        percent += Math.round(Math.random() * 5);
+        percent = Math.min(100, percent + Math.round(Math.random() * 5));
         setLoading(percent);
       } else {
-        clearInterval(interval);
+        window.clearInterval(interval);
         interval = window.setInterval(() => {
-          percent += Math.round(Math.random());
+          percent = Math.min(92, percent + Math.round(Math.random()));
           setLoading(percent);
           if (percent > 91) {
-            clearInterval(interval);
+            window.clearInterval(interval);
           }
         }, 2000);
       }
@@ -138,25 +138,32 @@ export const setProgress = (setLoading: (value: number) => void) => {
 
   startSlow();
 
+  function cancel() {
+    if (interval !== undefined) {
+      window.clearInterval(interval);
+      interval = undefined;
+    }
+  }
+
   function clear() {
-    clearInterval(interval);
+    cancel();
     setLoading(100);
   }
 
   function loaded() {
     return new Promise<number>((resolve) => {
-      clearInterval(interval);
+      cancel();
       interval = window.setInterval(() => {
         if (percent < 100) {
           percent++;
           setLoading(percent);
         } else {
+          cancel();
           resolve(percent);
-          clearInterval(interval);
         }
       }, 2);
     });
   }
 
-  return { loaded, clear };
+  return { loaded, clear, cancel };
 };

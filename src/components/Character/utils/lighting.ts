@@ -18,16 +18,32 @@ const setLighting = (scene: THREE.Scene) => {
   pointLight.castShadow = true;
   scene.add(pointLight);
 
+  let disposed = false;
+  let envTexture: THREE.DataTexture | null = null;
+
   new RGBELoader()
     .setPath("/models/")
     .load("char_enviorment.hdr?v=2", function (texture) {
+      if (disposed) {
+        texture.dispose();
+        return;
+      }
+      envTexture = texture;
       texture.mapping = THREE.EquirectangularReflectionMapping;
       scene.environment = texture;
       scene.environmentIntensity = 0;
       scene.environmentRotation.set(5.76, 85.85, 1);
     });
 
-  function setPointLight(screenLight: any) {
+  function setPointLight(screenLight: THREE.Object3D | null) {
+    if (
+      !screenLight ||
+      !(screenLight instanceof THREE.Mesh) ||
+      !(screenLight.material instanceof THREE.MeshStandardMaterial)
+    ) {
+      pointLight.intensity = 0;
+      return;
+    }
     if (screenLight.material.opacity > 0.9) {
       pointLight.intensity = screenLight.material.emissiveIntensity * 20;
     } else {
@@ -55,7 +71,15 @@ const setLighting = (scene: THREE.Scene) => {
     });
   }
 
-  return { setPointLight, turnOnLights };
+  function dispose() {
+    disposed = true;
+    if (envTexture) {
+      envTexture.dispose();
+      envTexture = null;
+    }
+  }
+
+  return { setPointLight, turnOnLights, dispose };
 };
 
 export default setLighting;

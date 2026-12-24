@@ -28,42 +28,31 @@ const SocialIcons = () => {
       const link = elem.querySelector("a") as HTMLElement;
       if (!link) return;
 
-      const rect = elem.getBoundingClientRect();
-      let mouseX = rect.width / 2;
-      let mouseY = rect.height / 2;
-      let currentX = 0;
-      let currentY = 0;
-
-      let animFrameId: number;
-      const updatePosition = () => {
-        currentX += (mouseX - currentX) * 0.1;
-        currentY += (mouseY - currentY) * 0.1;
-
-        link.style.setProperty("--siLeft", `${currentX}px`);
-        link.style.setProperty("--siTop", `${currentY}px`);
-
-        animFrameId = requestAnimationFrame(updatePosition);
-      };
-
       const onMouseMove = (e: MouseEvent) => {
+        const rect = elem.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
         if (x < 40 && x > 10 && y < 40 && y > 5) {
-          mouseX = x;
-          mouseY = y;
+          link.style.setProperty("--siLeft", `${x}px`);
+          link.style.setProperty("--siTop", `${y}px`);
         } else {
-          mouseX = rect.width / 2;
-          mouseY = rect.height / 2;
+          link.style.setProperty("--siLeft", "50%");
+          link.style.setProperty("--siTop", "50%");
         }
       };
 
-      document.addEventListener("mousemove", onMouseMove);
-      updatePosition();
+      const onMouseLeave = () => {
+        link.style.setProperty("--siLeft", "50%");
+        link.style.setProperty("--siTop", "50%");
+      };
+
+      elem.addEventListener("mousemove", onMouseMove);
+      elem.addEventListener("mouseleave", onMouseLeave);
 
       cleanupFns.push(() => {
-        document.removeEventListener("mousemove", onMouseMove);
-        cancelAnimationFrame(animFrameId);
+        elem.removeEventListener("mousemove", onMouseMove);
+        elem.removeEventListener("mouseleave", onMouseLeave);
       });
     });
 
@@ -72,43 +61,41 @@ const SocialIcons = () => {
     };
   }, []);
 
-  const [resumeData, setResumeData] = useState({
-    url: "/Zaid_GenAI_CV.pdf",
-    filename: "Zaid_GenAI_CV.pdf",
-  });
+  const [resumeUrl, setResumeUrl] = useState("/Zaid_GenAI_CV.pdf");
 
   useEffect(() => {
     const CACHE_KEY = "country_code";
     const CACHE_TTL = 86400000; // 24 hours
+    const gccCountries = ["SA", "AE", "QA", "KW", "BH", "OM"];
 
     const cached = sessionStorage.getItem(CACHE_KEY);
     if (cached) {
-      const { country, timestamp } = JSON.parse(cached);
-      if (Date.now() - timestamp < CACHE_TTL) {
-        const gccCountries = ["SA", "AE", "QA", "KW", "BH", "OM"];
-        if (gccCountries.includes(country)) {
-          setResumeData({
-            url: "/Zaid_GenAI_CV_Gulf_GCC.pdf",
-            filename: "Zaid_GenAI_CV_Gulf_GCC.pdf",
-          });
+      try {
+        const { country, timestamp } = JSON.parse(cached) as {
+          country?: string;
+          timestamp?: number;
+        };
+        if (timestamp && Date.now() - timestamp < CACHE_TTL) {
+          if (country && gccCountries.includes(country)) {
+            setResumeUrl("/Zaid_GenAI_CV_Gulf_GCC.pdf");
+          }
+          return;
         }
-        return;
+      } catch {
+        sessionStorage.removeItem(CACHE_KEY);
       }
     }
 
     fetch("https://api.country.is/")
       .then((res) => res.json())
-      .then((data) => {
+      .then((data: { country?: string }) => {
+        if (!data.country) return;
         sessionStorage.setItem(
           CACHE_KEY,
           JSON.stringify({ country: data.country, timestamp: Date.now() })
         );
-        const gccCountries = ["SA", "AE", "QA", "KW", "BH", "OM"];
         if (gccCountries.includes(data.country)) {
-          setResumeData({
-            url: "/Zaid_GenAI_CV_Gulf_GCC.pdf",
-            filename: "Zaid_GenAI_CV_Gulf_GCC.pdf",
-          });
+          setResumeUrl("/Zaid_GenAI_CV_Gulf_GCC.pdf");
         }
       })
       .catch(() => {});
@@ -147,7 +134,7 @@ const SocialIcons = () => {
         </span>
         <span>
           <a
-            href="https://wa.me/"
+            href="https://wa.me/918726196645"
             target="_blank"
             rel="noreferrer"
             aria-label="WhatsApp"
@@ -156,8 +143,8 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <a className="resume-button" href={resumeData.url} target="_blank" rel="noreferrer" aria-label="Download Resume">
-        <HoverLinks text="RESUME" />
+      <a className="resume-button" href={resumeUrl} target="_blank" rel="noreferrer" aria-label="Download Resume">
+        <HoverLinks text="Resume" />
         <span>
           <TbNotes />
         </span>

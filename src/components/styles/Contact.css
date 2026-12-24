@@ -8,10 +8,10 @@
 }
 
 .contact-section h3 {
-  font-size: 60px;
+  font-size: 48px;
   font-weight: 400;
-  text-transform: uppercase;
-  margin: 0;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
 }
 
 .contact-flex {
@@ -41,14 +41,13 @@
 }
 
 .contact-desc li {
-  color: #d1d5db;
-  line-height: 1.5;
-  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  transition: color 0.16s var(--ease-out);
 }
 
 .contact-desc li:hover {
-  color: #ffffff;
-  transform: translateX(5px);
+  color: var(--text-primary);
 }
 
 .contact-desc li::marker {
@@ -56,8 +55,18 @@
 }
 
 a.contact-social {
-  font-size: 25px;
-  border-bottom: 1px solid #ccc;
+  font-size: 20px;
+  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+
+a.contact-social:hover {
+  border-color: var(--accentColor);
 }
 
 .contact-box h2 {

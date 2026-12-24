@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MdArrowOutward } from "react-icons/md";
 
 interface Props {
-  image: string;
+  image?: string;
+  title?: string;
+  description?: string;
   alt?: string;
   video?: string;
   link?: string;
@@ -11,6 +13,14 @@ interface Props {
 const WorkImage = (props: Props) => {
   const [isVideo, setIsVideo] = useState(false);
   const [video, setVideo] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (video) {
+        URL.revokeObjectURL(video);
+      }
+    };
+  }, [video]);
 
   const handleMouseEnter = async () => {
     if (props.video && !video) {
@@ -31,7 +41,7 @@ const WorkImage = (props: Props) => {
   return (
     <div className="work-image">
       <a
-        className="work-image-in"
+        className={`work-image-in ${props.image ? "" : "work-card-fallback"}`}
         href={props.link}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={() => setIsVideo(false)}
@@ -44,7 +54,15 @@ const WorkImage = (props: Props) => {
             <MdArrowOutward />
           </div>
         )}
-        <img src={props.image} alt={props.alt || "Portfolio project"} loading="lazy" />
+        {props.image ? (
+          <img src={props.image} alt={props.alt || "Portfolio project"} loading="lazy" />
+        ) : (
+          <div className="work-card-body">
+            <span className="work-card-kicker">Source repository</span>
+            <strong>{props.title || props.alt}</strong>
+            {props.description && <p>{props.description}</p>}
+          </div>
+        )}
         {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
       </a>
     </div>

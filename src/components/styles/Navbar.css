@@ -26,9 +26,9 @@
 }
 .header ul li {
   margin-left: 0px;
-  letter-spacing: 1px;
-  color: #ccc;
-  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  font-weight: 500;
   cursor: pointer;
 }
 .header ul li a {
@@ -49,16 +49,16 @@
   font-weight: 500;
 }
 .navbar-profile-pic {
-  width: 45px;
-  height: 45px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--accentColor);
-  transition: transform 0.3s ease;
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.16s var(--ease-out);
 }
 
 .navbar-profile-pic:hover {
-  transform: scale(1.1);
+  border-color: var(--accentColor);
 }
 .navbar-title {
   font-weight: 700;
@@ -84,8 +84,8 @@
 .navbar-hamburger span {
   width: 24px;
   height: 2px;
-  background-color: #eae5ec;
-  transition: all 0.3s ease;
+  background-color: var(--text-primary);
+  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out);
   border-radius: 2px;
 }
 .navbar-hamburger.active span:nth-child(1) {
@@ -100,24 +100,27 @@
 
 /* Mobile nav overlay */
 .nav-mobile-overlay {
-  display: none;
+  display: flex;
+  pointer-events: none;
+  visibility: hidden;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(10, 14, 23, 0.95);
-  backdrop-filter: blur(10px);
+  background: rgba(11, 13, 20, 0.96);
+  backdrop-filter: blur(12px);
   z-index: 90;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 32px;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s var(--ease-out), visibility 0.2s var(--ease-out);
 }
 .nav-mobile-overlay.active {
-  display: flex;
+  pointer-events: auto;
+  visibility: visible;
   opacity: 1;
 }
 .nav-mobile-overlay ul {
@@ -131,15 +134,14 @@
 }
 .nav-mobile-overlay ul li a {
   font-size: 28px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: #eae5ec;
-  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
   padding: 12px 24px;
   min-height: 48px;
   display: flex;
   align-items: center;
-  transition: color 0.3s ease;
+  transition: color 0.16s var(--ease-out);
 }
 .nav-mobile-overlay ul li a:hover,
 .nav-mobile-overlay ul li a:active {

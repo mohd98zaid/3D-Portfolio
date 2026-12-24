@@ -23,17 +23,22 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   const [isTouch, setIsTouch] = useState<boolean>(isTouchDevice());
 
   useEffect(() => {
+    let resizeTimeout: number | undefined;
     const resizeHandler = () => {
-      setSplitText();
+      window.clearTimeout(resizeTimeout);
+      resizeTimeout = window.setTimeout(() => {
+        setSplitText();
+      }, 150);
       setIsDesktopView(window.innerWidth > 1024);
       setIsTouch(isTouchDevice());
     };
-    resizeHandler();
+    setSplitText();
     window.addEventListener("resize", resizeHandler);
     return () => {
+      window.clearTimeout(resizeTimeout);
       window.removeEventListener("resize", resizeHandler);
     };
-  }, [isDesktopView]);
+  }, []);
 
   return (
     <div className="container-main">

@@ -13,22 +13,20 @@
 }
 
 .career-section h2 {
-  font-size: 70px;
-  line-height: 70px;
+  font-size: 64px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   font-weight: 400;
   text-align: center;
-  background: linear-gradient(0deg, #0d9488, #ffffff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  margin-top: 50px;
-  margin-bottom: 90px;
+  color: var(--text-primary);
+  margin-top: 48px;
+  margin-bottom: 80px;
 }
 
 .career-section h2>span {
   font-family: "Geist", sans-serif;
-  font-weight: 300;
+  font-weight: 400;
+  color: var(--accentColor);
 }
 
 .career-info {
@@ -57,14 +55,13 @@
 }
 
 .career-desc li {
-  color: #d1d5db; /* slightly dimmed text for readability */
-  line-height: 1.5;
-  transition: all 0.3s ease;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  transition: color 0.16s var(--ease-out);
 }
 
 .career-desc li:hover {
-  color: #ffffff;
-  transform: translateX(5px);
+  color: var(--text-primary);
 }
 
 .career-desc li::marker {
@@ -79,42 +76,38 @@
 }
 
 .career-info h3 {
-  font-size: 33px;
+  font-size: 20px;
   margin: 0;
-  font-weight: 500;
-  line-height: 30px;
-  letter-spacing: 0.8px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .career-info h4 {
-  font-size: 33px;
-  line-height: 30px;
-  letter-spacing: 0.8px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   font-weight: 500;
   margin: 0;
 }
 
 .career-info h5 {
   font-weight: 400;
-  letter-spacing: 0.7px;
-  font-size: 20px;
-  text-transform: capitalize;
-  margin: 10px 0px;
+  font-size: 16px;
+  margin: 8px 0;
   color: var(--accentColor);
 }
 
 .career-timeline {
   position: absolute;
-  top: -50px;
+  top: -48px;
   left: 50%;
   transform: translateX(-50%);
-  width: 3px;
+  width: 1px;
   height: 100%;
-  background-image: linear-gradient(to top,
-      #14b8a6 20%,
-      var(--accentColor) 50%,
-      transparent 95%);
+  background: linear-gradient(to top, var(--accentColor) 20%, var(--border-hairline) 95%);
   max-height: 0%;
 }
 
@@ -123,45 +116,11 @@
   bottom: 0;
   left: 50%;
   transform: translate(-50%, 50%);
-  background-color: #14b8a6;
-  width: 10px;
-  height: 10px;
-  border-radius: 50px;
-  box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 8px #5eead4,
-    0px 0px 110px 20px #a5f3fc;
-  animation: timeline 0.8s linear infinite forwards;
-}
-
-@keyframes timeline {
-
-  10%,
-  20%,
-  50%,
-  70%,
-  90% {
-    box-shadow: 0px 0px 5px 2px #67e8f9;
-  }
-
-  10%,
-  30%,
-  0%,
-  100%,
-  64%,
-  80% {
-    box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 5px #5eead4,
-      0px 0px 110px 20px #a5f3fc;
-  }
-}
-
-@keyframes timeline2 {
-  0% {
-    box-shadow: 0px 0px 5px 2px #67e8f9;
-  }
-
-  100% {
-    box-shadow: 0px 0px 5px 2px #67e8f9, 0px 0px 15px 5px #5eead4,
-      0px 0px 110px 20px #a5f3fc;
-  }
+  background-color: var(--accentColor);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.16);
 }
 
 /* Mobile: Stack layout, prevent text overflow */

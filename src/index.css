@@ -18,19 +18,25 @@
   font-style: normal;
   line-height: 1.5;
   scroll-behavior: smooth;
-  color-scheme: light dark;
-  color: #eae5ec;
+  color-scheme: dark;
+  --bg-deep: #07080d;
+  --backgroundColor: #0b0d14;
+  --surface: #11141c;
+  --surface-raised: #1a1e28;
+  --border-hairline: rgba(238, 240, 245, 0.08);
+  --text-primary: #eef0f5;
+  --text-secondary: #a3a9b8;
+  --text-muted: #7a8296;
+  --accentColor: #5eead4;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color: var(--text-primary);
   background-color: var(--backgroundColor);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  --accentColor: #5eead4;
-  --backgroundColor: #0a0e17;
   --vh: 100vh;
   --vh: 100svh;
 }
@@ -45,7 +51,16 @@ h6 {
 }
 
 body {
+  margin: 0;
+  height: auto;
   overflow: hidden;
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  flex-grow: 1;
+  --cWidth: calc(100% - 32px);
+  --cMaxWidth: 1920px;
+  max-width: 100vw;
+  overscroll-behavior: none;
 }
 
 a {
@@ -74,12 +89,12 @@ button:focus-visible {
 
 main {
   opacity: 1;
-  transition: 0.3s;
+  transition: opacity 0.3s var(--ease-out);
 }
 
 .main-active {
   opacity: 0;
-  animation: fadeIn 1s 1;
+  animation: fadeIn 0.8s 1 var(--ease-out);
   animation-fill-mode: forwards;
 }
 
@@ -87,19 +102,6 @@ main {
   100% {
     opacity: 1;
   }
-}
-
-body {
-  margin: 0;
-  height: auto;
-  background-color: #050810;
-  flex-grow: 1;
-  --cWidth: calc(100% - 30px);
-  --cMaxWidth: 1920px;
-  max-width: 100vw;
-  overflow-x: hidden;
-  /* Prevent pull-to-refresh on mobile */
-  overscroll-behavior: none;
 }
 
 .main-body {
@@ -137,19 +139,19 @@ body {
   overflow: clip;
   height: var(--vh);
   margin: auto;
-  margin-top: 50px;
-  margin-bottom: -100px;
+  margin-top: 48px;
+  margin-bottom: -96px;
 }
 
 .techstack h2 {
-  font-size: 80px;
+  font-size: 64px;
+  letter-spacing: -0.025em;
   text-align: center;
   position: absolute;
   width: 100%;
   top: 120px;
   left: 0;
   font-weight: 400;
-  text-transform: uppercase;
 }
 
 /* Mobile: Smaller margins, prevent horizontal scroll */

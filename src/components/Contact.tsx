@@ -1,4 +1,5 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
+import { portfolioData } from "@/data/portfolioContent";
 import "./styles/Contact.css";
 
 const Contact = () => {
@@ -8,29 +9,32 @@ const Contact = () => {
         <h3>Contact</h3>
         <div className="contact-flex">
           <div className="contact-box">
-            <h4>Connect</h4>
+            <h4>Location &amp; direct</h4>
             <ul className="contact-desc">
+              <li>Lucknow, India</li>
               <li>
-                <a
-                  href="https://www.linkedin.com/in/mohd98zaid/"
-                  target="_blank"
-                  rel="noreferrer"
-                  data-cursor="disable"
-                >
-                  LinkedIn - mohd98zaid
+                <a href="tel:+918726196645" data-cursor="disable">
+                  +91 8726196645
+                </a>
+              </li>
+              <li>
+                <a href="mailto:mohd98zaid@gmail.com" data-cursor="disable">
+                  mohd98zaid@gmail.com
                 </a>
               </li>
             </ul>
             <h4>Education</h4>
             <ul className="contact-desc">
               <li>
-                B.Tech - Computer Science and Engineering <br />
-                Dr. APJ Abdul Kalam Technical University, Lucknow - 2015-2019
+                B.Tech, Computer Science and Engineering <br />
+                Dr. APJ Abdul Kalam Technical University, Lucknow · 2015 – 2019
               </li>
-              <li>
-                Intermediate - Mathematics <br />
-                SSV Inter College, Ayodhya - 2013-2015
-              </li>
+            </ul>
+            <h4>Certifications</h4>
+            <ul className="contact-desc">
+              {portfolioData.certifications.map((cert) => (
+                <li key={cert}>{cert}</li>
+              ))}
             </ul>
           </div>
           <div className="contact-box">
@@ -61,7 +65,7 @@ const Contact = () => {
               Email <MdArrowOutward />
             </a>
             <a
-              href="https://wa.me/"
+              href="https://wa.me/918726196645"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"

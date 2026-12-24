@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward } from "react-icons/md";
@@ -10,13 +10,22 @@ const projects = portfolioData.projects;
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const animTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (animTimerRef.current !== undefined) {
+        window.clearTimeout(animTimerRef.current);
+      }
+    };
+  }, []);
 
   const goToSlide = useCallback(
     (index: number) => {
       if (isAnimating) return;
       setIsAnimating(true);
       setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
+      animTimerRef.current = window.setTimeout(() => setIsAnimating(false), 500);
     },
     [isAnimating]
   );
@@ -37,7 +46,7 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          My <span>work</span>
         </h2>
 
         <div className="carousel-wrapper">
@@ -84,8 +93,11 @@ const Work = () => {
                         <p className="carousel-category">
                           {project.category}
                         </p>
+                        {project.description && (
+                          <p className="carousel-desc">{project.description}</p>
+                        )}
                         <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
+                          <span className="tools-label">Tools &amp; features</span>
                           <p>{project.tools}</p>
                         </div>
                       </div>
@@ -93,6 +105,8 @@ const Work = () => {
                     <div className="carousel-image-wrapper">
                       <WorkImage
                         image={project.image}
+                        title={project.title}
+                        description={project.description}
                         alt={`${project.title} - ${project.category}`}
                         link={project.link}
                       />

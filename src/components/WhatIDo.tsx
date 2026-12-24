@@ -25,30 +25,31 @@ const WhatIDo = () => {
   }, []);
 
   useEffect(() => {
+    const handlers = handlersRef.current;
     if (ScrollTrigger.isTouch) {
       containerRef.current.forEach((container) => {
         if (container) {
           container.classList.remove("what-noTouch");
           const handler = () => handleClick(container);
-          handlersRef.current.set(container, handler);
+          handlers.set(container, handler);
           container.addEventListener("click", handler);
         }
       });
     }
     return () => {
-      handlersRef.current.forEach((handler, container) => {
+      handlers.forEach((handler, container) => {
         container.removeEventListener("click", handler);
       });
-      handlersRef.current.clear();
+      handlers.clear();
     };
   }, [handleClick]);
   return (
     <div className="whatIDO">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+          W<span className="hat-h2">hat</span>
           <div>
-            I<span className="do-h2"> DO</span>
+            I<span className="do-h2"> do</span>
           </div>
         </h2>
       </div>
@@ -105,19 +106,19 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>GENAI &amp; LLM SYSTEMS</h3>
-              <h4>Production-Grade AI Pipelines</h4>
+              <h3>GenAI &amp; LLM systems</h3>
+              <h4>Production AI pipelines</h4>
               <p>
-                Delivering production-ready LLM solutions. Expertise in complex RAG workflows, agentic AI, and legacy code modernization for enterprise clients.
+                End-to-end LLM applications covering RAG pipelines, LangGraph multi-agent workflows, MCP integrations, LLM evaluation, and legacy code modernization.
               </p>
               <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">LangChain / LangGraph</div>
-                <div className="what-tags">Claude AI / GPT</div>
-                <div className="what-tags">RAG &amp; vector DBs</div>
-                <div className="what-tags">Agentic workflows</div>
-                <div className="what-tags">Prompt engineering</div>
-                <div className="what-tags">Fine-tuning</div>
+                <div className="what-tags">LangChain / LangGraph / LangSmith</div>
+                <div className="what-tags">Claude / OpenAI / Azure OpenAI</div>
+                <div className="what-tags">RAG &amp; FAISS / Chroma / Pinecone</div>
+                <div className="what-tags">Multi-agent systems &amp; MCP</div>
+                <div className="what-tags">LLM evaluation &amp; judges</div>
+                <div className="what-tags">LoRA / QLoRA fine-tuning</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -141,19 +142,19 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>BUILD &amp; SHIP</h3>
-              <h4>Full-Stack GenAI Products</h4>
+              <h3>Build &amp; ship</h3>
+              <h4>Full-stack GenAI products</h4>
               <p>
-                Full-stack engineering from the ground up. Seamlessly connecting high-performance FastAPI backends and vector databases to sleek, real-time AI dashboards.
+                Containerized FastAPI services, streaming data pipelines, and Microsoft Copilot assistants deployed on Azure, AWS, and GCP with CI/CD and monitoring.
               </p>
               <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Python / FastAPI</div>
-                <div className="what-tags">PostgreSQL / Redis</div>
-                <div className="what-tags">Docker / CI/CD</div>
-                <div className="what-tags">Azure AI / AWS Bedrock</div>
-                <div className="what-tags">Playwright / WASM</div>
-                <div className="what-tags">Next.js / TypeScript</div>
+                <div className="what-tags">Python / FastAPI / SQL / KDB+/q</div>
+                <div className="what-tags">PostgreSQL / TimescaleDB / Redis / Kafka</div>
+                <div className="what-tags">Docker / Kubernetes / Terraform</div>
+                <div className="what-tags">Azure / AWS Bedrock / GCP AI</div>
+                <div className="what-tags">Copilot Studio / Power Automate</div>
+                <div className="what-tags">CI/CD / Git / Playwright</div>
               </div>
               <div className="what-arrow"></div>
             </div>

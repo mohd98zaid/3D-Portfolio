@@ -6,7 +6,7 @@
 }
 .hover-in {
   position: relative;
-  transition: 0.3s;
+  transition: transform 0.2s var(--ease-out), color 0.16s var(--ease-out);
 }
 .hover-in div {
   display: flex;

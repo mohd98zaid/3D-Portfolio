@@ -27,12 +27,11 @@ const imageUrls = [
   "/images/postgresql.webp",
   "/images/redis.webp",
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
-
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+const sphereScales = [0.7, 1, 0.8, 1, 1];
+const spheres = Array.from({ length: 30 }, (_, index) => ({
+  scale: sphereScales[index % sphereScales.length],
 }));
 
 type SphereProps = {
@@ -130,32 +129,26 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 }
 
 const TechStack = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsActive(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
+
+  const textures = useMemo(() => {
+    return imageUrls.map((url) => textureLoader.load(url));
+  }, []);
+
   const materials = useMemo(() => {
     return textures.map(
       (texture) =>
@@ -169,15 +162,22 @@ const TechStack = () => {
           clearcoat: 0.1,
         })
     );
-  }, []);
+  }, [textures]);
+
+  useEffect(() => {
+    return () => {
+      materials.forEach((mat) => mat.dispose());
+      textures.forEach((tex) => tex.dispose());
+    };
+  }, [materials, textures]);
 
   const sphereMaterials = useMemo(() => {
-    return spheres.map(() => materials[Math.floor(Math.random() * materials.length)]);
+    return spheres.map((_, i) => materials[i % materials.length]);
   }, [materials]);
 
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="techstack" ref={containerRef}>
+      <h2>Tech stack</h2>
 
       <Canvas
         shadows

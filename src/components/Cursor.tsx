@@ -14,63 +14,58 @@ const Cursor = () => {
     if (isTouchDevice()) return;
 
     let hover = false;
-    const cursor = cursorRef.current!;
+    const cursor = cursorRef.current;
     if (!cursor) return;
 
-    const mousePos = { x: 0, y: 0 };
-    const cursorPos = { x: 0, y: 0 };
+    const xTo = gsap.quickTo(cursor, "x", { duration: 0.18, ease: "power3.out" });
+    const yTo = gsap.quickTo(cursor, "y", { duration: 0.18, ease: "power3.out" });
 
     const onMouseMove = (e: MouseEvent) => {
-      mousePos.x = e.clientX;
-      mousePos.y = e.clientY;
-    };
-    document.addEventListener("mousemove", onMouseMove);
-
-    let animFrameId: number;
-    const loop = () => {
       if (!hover) {
-        const delay = 6;
-        cursorPos.x += (mousePos.x - cursorPos.x) / delay;
-        cursorPos.y += (mousePos.y - cursorPos.y) / delay;
-        gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
+        xTo(e.clientX);
+        yTo(e.clientY);
       }
-      animFrameId = requestAnimationFrame(loop);
     };
-    animFrameId = requestAnimationFrame(loop);
 
-    const cleanupHover: (() => void)[] = [];
-    document.querySelectorAll("[data-cursor]").forEach((item) => {
-      const element = item as HTMLElement;
-      const onMouseOver = (e: MouseEvent) => {
-        const target = e.currentTarget as HTMLElement;
+    let activeTarget: HTMLElement | null = null;
+    const onPointerOver = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
+      if (!target || target === activeTarget) return;
+      activeTarget = target;
+      const mode = target.dataset.cursor;
+      if (mode === "icons") {
         const rect = target.getBoundingClientRect();
+        cursor.classList.add("cursor-icons");
+        cursor.classList.remove("cursor-disable");
+        xTo(rect.left);
+        yTo(rect.top);
+        cursor.style.setProperty("--cursorH", `${rect.height}px`);
+        hover = true;
+      } else if (mode === "disable") {
+        cursor.classList.add("cursor-disable");
+        cursor.classList.remove("cursor-icons");
+        hover = false;
+      }
+    };
 
-        if (element.dataset.cursor === "icons") {
-          cursor.classList.add("cursor-icons");
-          gsap.to(cursor, { x: rect.left, y: rect.top, duration: 0.1 });
-          cursor.style.setProperty("--cursorH", `${rect.height}px`);
-          hover = true;
-        }
-        if (element.dataset.cursor === "disable") {
-          cursor.classList.add("cursor-disable");
-        }
-      };
-      const onMouseOut = () => {
+    const onPointerOut = (e: MouseEvent) => {
+      const fromTarget = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
+      const toTarget = (e.relatedTarget as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
+      if (fromTarget && fromTarget !== toTarget) {
+        activeTarget = null;
         cursor.classList.remove("cursor-disable", "cursor-icons");
         hover = false;
-      };
-      element.addEventListener("mouseover", onMouseOver);
-      element.addEventListener("mouseout", onMouseOut);
-      cleanupHover.push(() => {
-        element.removeEventListener("mouseover", onMouseOver);
-        element.removeEventListener("mouseout", onMouseOut);
-      });
-    });
+      }
+    };
+
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseover", onPointerOver);
+    document.addEventListener("mouseout", onPointerOut);
 
     return () => {
       document.removeEventListener("mousemove", onMouseMove);
-      cancelAnimationFrame(animFrameId);
-      cleanupHover.forEach((fn) => fn());
+      document.removeEventListener("mouseover", onPointerOver);
+      document.removeEventListener("mouseout", onPointerOut);
     };
   }, []);
 

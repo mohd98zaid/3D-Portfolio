@@ -47,39 +47,30 @@
   position: absolute;
   z-index: 99;
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 8px;
   bottom: 40px;
   right: 0;
   width: auto;
   text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
-  line-height: 15px;
-  font-weight: 600;
-  color: #5e5e5e;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: 0.5s;
+  transition: color 0.16s var(--ease-out);
   transform-origin: left bottom;
   transform: translateX(100%) rotateZ(-90deg);
 }
 .resume-button:hover {
-  color: #fff;
+  color: var(--text-primary);
 }
-div.resume-button span {
-  color: #fff;
-  font-size: 17px;
-  margin-top: -1px;
+a.resume-button span {
+  color: var(--text-primary);
+  font-size: 16px;
   display: flex;
   align-items: center;
-}
-.check-line {
-  position: fixed;
-  top: 655px;
-  left: 0;
-  height: 1px;
-  background-color: #ffffff;
-  width: 100%;
-  z-index: 99999;
 }
 
 /* Mobile: Horizontal bottom bar with large touch targets */
@@ -129,7 +120,7 @@ div.resume-button span {
     border-radius: 25px;
     backdrop-filter: blur(8px);
   }
-  div.resume-button span {
+  a.resume-button span {
     font-size: 16px;
     margin-top: 0;
   }
@@ -162,8 +153,7 @@ div.resume-button span {
     font-size: 20px;
     line-height: 20px;
   }
-  div.resume-button span {
-    font-size: 23px;
-    margin-top: -1.5px;
+  a.resume-button span {
+    font-size: 18px;
   }
 }

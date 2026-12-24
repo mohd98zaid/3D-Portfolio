@@ -42,32 +42,36 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    const links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
+    const onDesktopLinkClick = (e: Event) => {
+      if (window.innerWidth > 1024) {
+        const elem = e.currentTarget as HTMLAnchorElement;
+        const section = elem.getAttribute("data-href");
+        if (section) {
           e.preventDefault();
-          const elem = e.currentTarget as HTMLAnchorElement;
-          const section = elem.getAttribute("data-href");
           smoother.scrollTo(section, true, "top top");
         }
-      });
+      }
+    };
+
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".header ul a"));
+    links.forEach((element) => {
+      element.addEventListener("click", onDesktopLinkClick);
     });
 
-    // Mobile nav links
-    const mobileLinks = document.querySelectorAll(".nav-mobile-overlay a");
-    mobileLinks.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        closeMobileMenu();
-      });
-    });
-
-    window.addEventListener("resize", () => {
+    const onResize = () => {
       ScrollSmoother.refresh(true);
-    });
-  }, [closeMobileMenu]);
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      links.forEach((element) => {
+        element.removeEventListener("click", onDesktopLinkClick);
+      });
+      window.removeEventListener("resize", onResize);
+      document.body.style.overflow = "";
+      smoother?.kill();
+    };
+  }, []);
 
   return (
     <>
@@ -101,17 +105,17 @@ const Navbar = () => {
         <ul>
           <li>
             <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
+              <HoverLinks text="About" />
             </a>
           </li>
           <li>
             <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
+              <HoverLinks text="Work" />
             </a>
           </li>
           <li>
             <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
+              <HoverLinks text="Contact" />
             </a>
           </li>
         </ul>
@@ -121,13 +125,13 @@ const Navbar = () => {
       <div className={`nav-mobile-overlay ${mobileMenuOpen ? "active" : ""}`}>
         <ul>
           <li>
-            <a href="#about" onClick={closeMobileMenu}>ABOUT</a>
+            <a href="#about" onClick={closeMobileMenu}>About</a>
           </li>
           <li>
-            <a href="#work" onClick={closeMobileMenu}>WORK</a>
+            <a href="#work" onClick={closeMobileMenu}>Work</a>
           </li>
           <li>
-            <a href="#contact" onClick={closeMobileMenu}>CONTACT</a>
+            <a href="#contact" onClick={closeMobileMenu}>Contact</a>
           </li>
           <li>
             <a
@@ -135,14 +139,12 @@ const Navbar = () => {
               target="_blank"
               rel="noreferrer"
             >
-              LINKEDIN
+              LinkedIn
             </a>
           </li>
         </ul>
       </div>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
       <div className="nav-fade"></div>
     </>
   );

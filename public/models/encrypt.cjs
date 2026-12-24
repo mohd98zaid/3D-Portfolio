@@ -13,4 +13,5 @@ const encryptFile = (inputFile, outputFile, password) => {
   input.pipe(cipher).pipe(output);
 };
 
-encryptFile("character.glb", "character.enc", "Character3D#@");
+const key = process.env.CHARACTER_KEY || "MyCharacter12";
+encryptFile("character.glb", "character.enc", key);
