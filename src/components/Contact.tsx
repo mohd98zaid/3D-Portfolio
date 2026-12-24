@@ -73,10 +73,28 @@ const Contact = () => {
             >
               WhatsApp <MdArrowOutward />
             </a>
+            <a
+              href="/Zaid_GenAI_CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              CV (Global) <MdArrowOutward />
+            </a>
+            <a
+              href="/Zaid_GenAI_CV_Gulf_GCC.pdf"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              CV (UAE / GCC) <MdArrowOutward />
+            </a>
           </div>
           <div className="contact-box">
             <h2>
-              Architected &amp; Engineered <br /> by <span>Mohammad Zaid</span>
+              Designed &amp; built <br /> by <span>Mohammad Zaid</span>
             </h2>
             <h5>
               <MdCopyright /> {new Date().getFullYear()}

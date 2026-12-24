@@ -84,8 +84,8 @@ const Loading = ({ percent }: { percent: number }) => {
         />
         <div className="loading-marquee">
           <Marquee>
-            <span> GenAI Engineer &amp; Architect</span> <span>LLMs &amp; Agentic AI</span>
-            <span> GenAI Engineer &amp; Architect</span> <span>LLMs &amp; Agentic AI</span>
+            <span> AI Engineer · GenAI Architect</span> <span>RAG · LangGraph · MCP · LLM Evals</span>
+            <span> AI Engineer · GenAI Architect</span> <span>RAG · LangGraph · MCP · LLM Evals</span>
           </Marquee>
         </div>
         <div

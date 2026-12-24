@@ -5,20 +5,34 @@ export interface CareerItem {
   achievements: string[];
 }
 
+export interface MetricItem {
+  value: string;
+  label: string;
+}
+
 export interface ProjectItem {
   title: string;
   category: string;
   description?: string;
+  pipeline?: string[];
+  highlights?: string[];
   tools: string;
   image?: string;
   link: string;
 }
 
 export const portfolioData: {
+  metrics: MetricItem[];
   career: CareerItem[];
   projects: ProjectItem[];
   certifications: string[];
 } = {
+  metrics: [
+    { value: "5.8+ yrs", label: "Engineering at TCS" },
+    { value: "3.5+ yrs", label: "Production GenAI systems" },
+    { value: "~60%", label: "Less Java doc overhead" },
+    { value: "~50%", label: "Less code-flow analysis time" },
+  ],
   career: [
     {
       company: "TCS - Healthcare",
@@ -66,6 +80,12 @@ export const portfolioData: {
       category: "Evidence-Backed Research Agent",
       description:
         "Research and job discovery system with custom agent orchestration that ties extracted claims to their sources, with SSRF protection, model failover, and automated tests.",
+      pipeline: ["Query", "Agent", "Sources", "Verify"],
+      highlights: [
+        "Claim-to-source grounding across retrieved pages",
+        "SSRF protection and multi-model failover",
+        "Automated test suite covering extraction flows",
+      ],
       tools: "Python, FastAPI, Gemini, SQLite",
       link: "https://github.com/mohd98zaid/DataHunt-Agent",
     },
@@ -74,6 +94,12 @@ export const portfolioData: {
       category: "Local-First AI Code Assistant",
       description:
         "Plan, retrieve, analyse, and verify workflows over codebases using Tree-sitter and SQLite FTS5 hybrid retrieval, isolated Git worktrees, and Docker test sandboxes.",
+      pipeline: ["Plan", "Retrieve", "Patch", "Sandbox"],
+      highlights: [
+        "Tree-sitter AST + SQLite FTS5 hybrid retrieval",
+        "Patches isolated inside separate Git worktrees",
+        "Test execution verified inside Docker sandboxes",
+      ],
       tools: "LangGraph, FastAPI, React, Ollama, Docker",
       link: "https://github.com/mohd98zaid/RepoPilot---AI-Developer-OS",
     },
@@ -82,6 +108,12 @@ export const portfolioData: {
       category: "LLM Quotation Processing",
       description:
         "LLM pipeline extracting quotation PDFs into structured data with a tool-calling assistant, email intake, and a review and approval workflow.",
+      pipeline: ["Email", "PDF Parse", "Validate", "Approve"],
+      highlights: [
+        "Structured extraction via local or OpenAI models",
+        "Tool-calling assistant for quote and system status",
+        "Email intake connected to human approval flow",
+      ],
       tools: "TypeScript, Node.js, PostgreSQL, Docker",
       link: "https://github.com/mohd98zaid/QuoteXtract",
     },

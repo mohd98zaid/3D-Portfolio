@@ -60,9 +60,9 @@ export function initialFX() {
   );
 
   // Split the three text strings
-  const text1 = new SplitText(".landing-h2-1", TextProps); // "Architect"
+  const text1 = new SplitText(".landing-h2-1", TextProps); // "LLM Systems"
   const text2 = new SplitText(".landing-h2-2", TextProps); // "Agentic AI"
-  const text3 = new SplitText(".landing-h2-3", TextProps); // "LLM Engineer"
+  const text3 = new SplitText(".landing-h2-3", TextProps); // "RAG Pipelines"
   
   // Immediately hide texts 2 and 3 so they start off-screen
   gsap.set(text2.chars, { y: 80, opacity: 0 });

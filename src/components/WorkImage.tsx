@@ -5,6 +5,8 @@ interface Props {
   image?: string;
   title?: string;
   description?: string;
+  pipeline?: string[];
+  highlights?: string[];
   alt?: string;
   video?: string;
   link?: string;
@@ -58,9 +60,31 @@ const WorkImage = (props: Props) => {
           <img src={props.image} alt={props.alt || "Portfolio project"} loading="lazy" />
         ) : (
           <div className="work-card-body">
-            <span className="work-card-kicker">Source repository</span>
+            <span className="work-card-kicker">Architecture &amp; repository</span>
             <strong>{props.title || props.alt}</strong>
-            {props.description && <p>{props.description}</p>}
+            {props.pipeline && props.pipeline.length > 0 && (
+              <ol className="work-pipeline" aria-label="System pipeline">
+                {props.pipeline.map((step, i) => (
+                  <li key={step}>
+                    <span>{step}</span>
+                    {i < props.pipeline!.length - 1 && (
+                      <span className="work-pipeline-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {props.highlights && props.highlights.length > 0 ? (
+              <ul className="work-highlights">
+                {props.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              props.description && <p>{props.description}</p>
+            )}
           </div>
         )}
         {isVideo && <video src={video} autoPlay muted playsInline loop></video>}

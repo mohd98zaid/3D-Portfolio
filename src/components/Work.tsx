@@ -49,7 +49,14 @@ const Work = () => {
           My <span>work</span>
         </h2>
 
-        <div className="carousel-wrapper">
+        <div
+          className="carousel-wrapper"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") goToPrev();
+            if (e.key === "ArrowRight") goToNext();
+          }}
+        >
           {/* Navigation Arrows */}
           <button
             className="carousel-arrow carousel-arrow-left"
@@ -107,6 +114,8 @@ const Work = () => {
                         image={project.image}
                         title={project.title}
                         description={project.description}
+                        pipeline={project.pipeline}
+                        highlights={project.highlights}
                         alt={`${project.title} - ${project.category}`}
                         link={project.link}
                       />

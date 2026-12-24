@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap");
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -13,6 +13,7 @@
 
 :root {
   font-family: "Geist", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   font-optical-sizing: auto;
   font-style: normal;

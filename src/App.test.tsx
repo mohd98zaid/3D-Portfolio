@@ -3,7 +3,8 @@ import { handleTouchMove } from "./components/Character/utils/mouseUtils";
 import { portfolioData } from "./data/portfolioContent";
 
 describe("portfolioData", () => {
-  it("contains career, certification, and project entries with valid links and local images", () => {
+  it("contains metrics, career, certification, and project entries with valid links and local images", () => {
+    expect(portfolioData.metrics.length).toBeGreaterThan(0);
     expect(portfolioData.career.length).toBeGreaterThan(0);
     expect(portfolioData.certifications.length).toBeGreaterThan(0);
     expect(portfolioData.projects.length).toBeGreaterThan(0);
